@@ -9,7 +9,7 @@
     <title>Đồng Hồ Săn Sale Pro</title>
     <style>
         /* =========================================================
-         * GIAO DIỆN XANH LÁ NHẠT GỌN GÀNG — TỐI ƯU SAFARI IPHONE
+         * GIAO DIỆN XANH LÁ HIỆN ĐẠI — TỐI ƯU SAFARI IPHONE (iOS 16+)
          * ========================================================= */
         :root {
             --page-bg: #f0fdf4;
@@ -21,7 +21,6 @@
             --text-muted: #4b5563;
             --surface: #ffffff;
             --border: #e5e7eb;
-            --amber: #d97706;
         }
 
         * {
@@ -41,7 +40,6 @@
             overflow-x: hidden;
         }
 
-        /* Dải nền xanh lá phía trên cùng */
         .top-backdrop {
             position: fixed;
             top: 0;
@@ -61,7 +59,7 @@
             width: 100%;
             max-width: 440px;
             margin: 0 auto;
-            padding: max(12px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+            padding: max(12px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -105,7 +103,7 @@
         .brand-sub {
             font-size: 11px;
             font-weight: 500;
-            color: rgba(255, 255, 255, 0.9);
+            color: rgba(255, 255, 255, 0.92);
             margin: 1px 0 0;
         }
 
@@ -141,7 +139,7 @@
             box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.4);
         }
 
-        /* 1. THẺ ĐỒNG HỒ CHÍNH — HIỂN THỊ TRỰC TIẾP <video> CHUẨN SAFARI iOS */
+        /* 1. THẺ ĐỒNG HỒ CHÍNH — HIỂN THỊ TRỰC TIẾP <video> 60FPS */
         .video-clock-shell {
             width: 100%;
             border-radius: 22px;
@@ -160,36 +158,29 @@
             background: #dcfce7;
         }
 
-        /* 2. THẺ ĐỒNG BỘ GIỜ QUỐC TẾ + BÙ TRỄ PiP */
-        .sync-card {
+        /* 2. THẺ NGUỒN GIỜ HỆ THỐNG NTP & BÙ TRỄ PiP */
+        .card {
             background: var(--surface);
             border-radius: 18px;
-            padding: 10px 12px;
+            padding: 12px 14px;
             border: 1px solid var(--border);
             box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            gap: 10px;
         }
 
-        .sync-top {
+        .ntp-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
         }
 
-        .sync-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 0;
-        }
-
-        .sync-title-row {
+        .ntp-status {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             font-size: 12.5px;
             font-weight: 700;
             color: var(--text-dark);
@@ -199,71 +190,50 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: var(--amber);
+            background: var(--primary);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
             flex-shrink: 0;
         }
 
-        .status-dot.ok {
-            background: var(--primary);
-            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
-        }
-
-        .status-dot.warn {
-            background: var(--amber);
-            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
-        }
-
-        .sync-metrics {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .btn-resync {
+        .btn-timeis {
+            text-decoration: none;
             border: 1px solid #bbf7d0;
             background: #f0fdf4;
             color: var(--primary-dark);
             font-size: 11.5px;
             font-weight: 700;
-            padding: 7px 10px;
-            border-radius: 11px;
+            padding: 6px 10px;
+            border-radius: 10px;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            cursor: pointer;
+            gap: 4px;
             flex-shrink: 0;
             transition: transform 0.12s ease, background-color 0.15s ease;
         }
 
-        .btn-resync:active {
-            transform: scale(0.95);
+        .btn-timeis:active {
+            transform: scale(0.96);
             background: #dcfce7;
         }
 
-        .spin {
-            animation: spin360 0.8s linear infinite;
-        }
-
-        @keyframes spin360 {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* Hàng tinh chỉnh độ trễ PiP nhỏ gọn */
-        .pip-offset-row {
+        /* Hàng chọn nhanh độ bù PiP */
+        .offset-section {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
             gap: 8px;
             padding-top: 8px;
             border-top: 1px dashed #e5e7eb;
         }
 
-        .pip-offset-label {
-            font-size: 11.5px;
+        .offset-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .offset-label {
+            font-size: 12px;
             font-weight: 700;
             color: var(--text-muted);
             white-space: nowrap;
@@ -279,10 +249,10 @@
             border: 1px solid #d1d5db;
             background: #f9fafb;
             color: #374151;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 700;
-            padding: 5px 8px;
-            border-radius: 8px;
+            padding: 6px 9px;
+            border-radius: 9px;
             cursor: pointer;
             font-variant-numeric: tabular-nums;
             transition: all 0.14s ease;
@@ -292,6 +262,44 @@
             background: var(--primary);
             border-color: var(--primary);
             color: #ffffff;
+        }
+
+        /* Hàng tinh chỉnh -20ms / +20ms & Tổng bù */
+        .fine-tune-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 6px 8px;
+        }
+
+        .btn-fine {
+            border: 1px solid #d1d5db;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-variant-numeric: tabular-nums;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .btn-fine:active {
+            transform: scale(0.95);
+            background: #f3f4f6;
+        }
+
+        .total-offset-badge {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            font-variant-numeric: tabular-nums;
+            text-align: center;
         }
 
         /* 3. NÚT ĐỒNG HỒ NỔI (PiP) + DỰ PHÒNG */
@@ -344,11 +352,6 @@
             cursor: pointer;
         }
 
-        .btn-controls-toggle:active {
-            opacity: 0.7;
-        }
-
-        /* Thông báo hỗ trợ inline */
         .inline-notice {
             display: none;
             background: #fffbeb;
@@ -364,18 +367,7 @@
             display: block;
         }
 
-        /* 4. THẺ CÀI ĐẶT TIẾNG BÍP :00.7 */
-        .card {
-            background: var(--surface);
-            border-radius: 20px;
-            padding: 13px 14px;
-            border: 1px solid var(--border);
-            box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
+        /* 4. CÀI ĐẶT TIẾNG BÍP :00.7 */
         .row-between {
             display: flex;
             align-items: center;
@@ -396,7 +388,6 @@
             margin: 2px 0 0;
         }
 
-        /* Công tắc iOS */
         .switch {
             position: relative;
             display: inline-block;
@@ -441,7 +432,6 @@
             transform: translateX(20px);
         }
 
-        /* Chọn chế độ bíp */
         .pill-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -466,7 +456,6 @@
             color: var(--primary-dark);
         }
 
-        /* Khung hẹn giờ */
         .schedule-box {
             display: none;
             flex-direction: column;
@@ -481,42 +470,27 @@
             display: flex;
         }
 
-        .preset-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .preset-btn {
-            border: 1px solid #86efac;
-            background: #ffffff;
-            color: var(--primary-dark);
-            font-size: 12px;
-            font-weight: 700;
-            padding: 6px 10px;
-            border-radius: 9px;
-            cursor: pointer;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .preset-btn.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #ffffff;
-        }
-
-        .time-input {
-            margin-left: auto;
+        .schedule-input {
+            width: 100%;
             border: 1.5px solid #86efac;
             background: #ffffff;
             color: var(--text-dark);
-            border-radius: 9px;
-            padding: 5px 8px;
-            font-size: 13.5px;
-            font-weight: 800;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: 700;
             font-family: inherit;
-            font-variant-numeric: tabular-nums;
+            outline: none;
+        }
+
+        .schedule-input:focus {
+            border-color: var(--primary);
+        }
+
+        .schedule-hint {
+            font-size: 11px;
+            color: #166534;
+            line-height: 1.35;
         }
 
         .btn-test-beep {
@@ -541,7 +515,7 @@
             background: #ffedd5;
         }
 
-        /* Toast nổi (thay thế hoàn toàn alert) */
+        /* Toast nổi thay thế alert() */
         .toast {
             position: fixed;
             bottom: max(18px, env(safe-area-inset-bottom));
@@ -579,7 +553,7 @@
                 <div class="brand-icon" aria-hidden="true">⚡</div>
                 <div>
                     <h1 class="brand-title">Đồng Hồ Săn Sale Pro</h1>
-                    <p class="brand-sub">Chuẩn Safari iOS 16+ • Bíp :00.7</p>
+                    <p class="brand-sub">Giờ NTP iPhone • PiP 60fps • Bíp :00.7</p>
                 </div>
             </div>
             <button id="btnSimulate" class="btn-sim" type="button">
@@ -588,38 +562,40 @@
             </button>
         </header>
 
-        <!-- 1. MẶT ĐỒNG HỒ CHÍNH: HIỂN THỊ TRỰC TIẾP <video> -->
+        <!-- 1. MẶT ĐỒNG HỒ CHÍNH: CANVAS 60FPS XUẤT SANG <video> -->
         <section class="video-clock-shell" aria-label="Đồng hồ săn sale trực tiếp">
             <video id="pipVideo" playsinline webkit-playsinline muted autoplay></video>
         </section>
 
-        <!-- 2. ĐỒNG BỘ GIỜ QUỐC TẾ ĐA NGUỒN + BÙ TRỄ PiP -->
-        <section class="sync-card" aria-label="Trạng thái đồng bộ thời gian">
-            <div class="sync-top">
-                <div class="sync-info">
-                    <div class="sync-title-row">
-                        <span id="syncDot" class="status-dot"></span>
-                        <span id="syncTitle">Đang kết nối giờ quốc tế...</span>
-                    </div>
-                    <div id="syncMetrics" class="sync-metrics">Nguồn: -- • Ping: --ms • Lệch: --ms</div>
+        <!-- 2. NGUỒN GIỜ HỆ THỐNG IPHONE (NTP) + BÙ TRỄ PiP & TINH CHỈNH TIME.IS -->
+        <section class="card" aria-label="Cài đặt bù trễ thời gian">
+            <div class="ntp-header">
+                <div class="ntp-status">
+                    <span class="status-dot"></span>
+                    <span>Giờ chuẩn hệ thống iPhone (NTP)</span>
                 </div>
-                <button id="btnResync" class="btn-resync" type="button">
-                    <svg id="syncIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-                        <polyline points="21 3 21 9 15 9"/>
-                    </svg>
-                    <span>Đồng bộ lại</span>
-                </button>
+                <a class="btn-timeis" href="https://time.is" target="_blank" rel="noopener noreferrer">
+                    <span>Mở time.is ↗</span>
+                </a>
             </div>
 
-            <!-- Hàng tinh chỉnh độ trễ PiP (mặc định +100ms, lưu localStorage) -->
-            <div class="pip-offset-row">
-                <span class="pip-offset-label">Bù trễ PiP:</span>
-                <div class="offset-pills" role="group" aria-label="Chọn mức bù trễ PiP">
-                    <button class="offset-pill" data-offset="-50" type="button">-50ms</button>
-                    <button class="offset-pill" data-offset="0" type="button">0ms</button>
-                    <button class="offset-pill" data-offset="50" type="button">+50ms</button>
-                    <button class="offset-pill active" data-offset="100" type="button">+100ms</button>
+            <div class="offset-section">
+                <!-- Hàng nút chọn nhanh độ bù trễ PiP -->
+                <div class="offset-row">
+                    <span class="offset-label">Bù trễ PiP:</span>
+                    <div class="offset-pills" role="group" aria-label="Chọn nhanh mức bù trễ PiP">
+                        <button class="offset-pill" data-offset="0" type="button">0ms</button>
+                        <button class="offset-pill active" data-offset="100" type="button">+100ms</button>
+                        <button class="offset-pill" data-offset="150" type="button">+150ms</button>
+                        <button class="offset-pill" data-offset="200" type="button">+200ms</button>
+                    </div>
+                </div>
+
+                <!-- Hàng tinh chỉnh chi tiết -20ms / +20ms -->
+                <div class="fine-tune-row">
+                    <button id="btnMinus20" class="btn-fine" type="button">-20ms</button>
+                    <span id="totalOffsetText" class="total-offset-badge">Tổng bù: +100ms</span>
+                    <button id="btnPlus20" class="btn-fine" type="button">+20ms</button>
                 </div>
             </div>
         </section>
@@ -638,15 +614,14 @@
             </button>
         </div>
 
-        <!-- Thông báo hướng dẫn nếu có lỗi PiP -->
         <div id="pipNotice" class="inline-notice"></div>
 
-        <!-- 4. CÀI ĐẶT TIẾNG BÍP TẠI GIÂY :00.7 -->
+        <!-- 4. CÀI ĐẶT TIẾNG BÍP ĐỘC LẬP TẠI GIÂY :00.7 -->
         <section class="card">
             <div class="row-between">
                 <div>
                     <h2 class="card-title">Bíp ở giây 00.7</h2>
-                    <p class="card-sub">Âm thanh 1450Hz siêu nhạy • Độc lập với luồng video PiP</p>
+                    <p class="card-sub">Âm thanh 1450Hz sắc nét • Độc lập với luồng video PiP</p>
                 </div>
                 <label class="switch" aria-label="Bật tắt tiếng bíp ở giây 00.7">
                     <input id="toggleBeep" type="checkbox" checked>
@@ -660,14 +635,16 @@
             </div>
 
             <div id="scheduleBox" class="schedule-box">
-                <div class="preset-row">
-                    <button class="preset-btn active" data-time="12:00" type="button">12:00</button>
-                    <button class="preset-btn" data-time="20:00" type="button">20:00</button>
-                    <button class="preset-btn" data-time="00:00" type="button">00:00</button>
-                    <input id="scheduleInput" class="time-input" type="time" value="12:00" aria-label="Chọn khung giờ hẹn">
-                </div>
-                <div style="font-size: 11.5px; color: #166534;">
-                    Chỉ phát tiếng bíp đúng lúc <strong id="schedulePreview">12:00:00.7</strong>
+                <input
+                    id="scheduleListInput"
+                    class="schedule-input"
+                    type="text"
+                    value="00:00, 12:00, 20:00"
+                    placeholder="VD: 00:00, 12:00, 20:00"
+                    aria-label="Danh sách khung giờ hẹn"
+                >
+                <div class="schedule-hint">
+                    Nhập các khung giờ cách nhau bằng dấu phẩy. Tiếng bíp chỉ kêu đúng lúc <strong>HH:MM:00.7</strong> của các mốc trên.
                 </div>
             </div>
 
@@ -684,44 +661,53 @@
     <script>
         /**
          * =========================================================================
-         * ĐỒNG HỒ SĂN SALE PRO — BẢN NÂNG CẤP 4G/5G + ĐẾM NGƯỢC 59→00→01 + BÍP :00.7
-         * =========================================================================
-         * 1. Đua tốc độ song song (Promise.any) 3 API giờ quốc tế trong 4 giây,
-         *    fallback đọc header Date từ chính máy chủ CDN (chắc chắn không lỗi CORS).
-         * 2. Bù trễ PiP tùy chọn (-50, 0, +50, +100ms, mặc định +100ms) lưu localStorage.
-         * 3. Thanh đếm ngược 2 giây cuối: 2 (:59) -> 1 (:00) -> 0 (:01), chấm cam .7 ở 85%.
-         * 4. Tiếng bíp 1450Hz độc lập tại đúng giây :00.7 + chớp viền cam.
-         * 5. Mặt đồng hồ <video> thuần từ Canvas 960x450 captureStream(30) chuẩn Safari iOS.
+         * ĐỒNG HỒ SĂN SALE PRO — BẢN CHUẨN GIỜ NTP IPHONE + PiP 60FPS + BÍP :00.7
          * =========================================================================
          */
 
-        const STORAGE_PIP_OFFSET_KEY = 'dhss_pip_offset_ms';
+        const STORAGE_OFFSET_KEY = 'dhss_total_offset_ms_v2';
+        const STORAGE_SCHEDULE_KEY = 'dhss_schedule_list_v2';
 
-        function loadSavedPipOffset() {
+        function loadSavedOffset() {
             try {
-                const raw = localStorage.getItem(STORAGE_PIP_OFFSET_KEY);
+                const raw = localStorage.getItem(STORAGE_OFFSET_KEY);
                 if (raw !== null) {
                     const parsed = parseInt(raw, 10);
-                    if ([-50, 0, 50, 100].includes(parsed)) return parsed;
+                    if (!Number.isNaN(parsed) && parsed >= -2000 && parsed <= 2000) {
+                        return parsed;
+                    }
                 }
             } catch (e) {}
-            return 100; // Mặc định +100ms bù trễ hiển thị PiP trên iOS
+            return 100; // Mặc định +100ms bù trễ PiP trên Safari iOS
+        }
+
+        function loadSavedSchedule() {
+            try {
+                const raw = localStorage.getItem(STORAGE_SCHEDULE_KEY);
+                if (raw && raw.trim()) return raw.trim();
+            } catch (e) {}
+            return '00:00, 12:00, 20:00';
+        }
+
+        function parseScheduleList(rawStr) {
+            return rawStr
+                .split(/[,;\s]+/)
+                .map((s) => s.trim())
+                .filter((s) => /^\d{1,2}:\d{2}$/.test(s))
+                .map((s) => {
+                    const [h, m] = s.split(':');
+                    return `${h.padStart(2, '0')}:${m.padStart(2, '0')}`;
+                });
         }
 
         // --- TRẠNG THÁI ỨNG DỤNG ---
         const state = {
-            anchorServerMs: Date.now(),
-            anchorPerfMs: performance.now(),
-            offsetMs: 0,
-            bestRttMs: null,
-            sourceName: '--',
-            isSyncing: false,
-
-            pipOffsetMs: loadSavedPipOffset(),
+            totalOffsetMs: loadSavedOffset(),
 
             beepEnabled: true,
             beepMode: 'everyMinute', // 'everyMinute' | 'scheduled'
-            scheduledTime: '12:00',
+            scheduleRaw: loadSavedSchedule(),
+            scheduleSet: new Set(),
             lastBeepKey: '',
             flashUntilPerf: 0,
 
@@ -732,16 +718,15 @@
             isPipActive: false,
             controlsVisible: false
         };
+        state.scheduleSet = new Set(parseScheduleList(state.scheduleRaw));
 
         // --- THAM CHIẾU DOM ---
         const dom = {
             pipVideo: document.getElementById('pipVideo'),
-            syncDot: document.getElementById('syncDot'),
-            syncTitle: document.getElementById('syncTitle'),
-            syncMetrics: document.getElementById('syncMetrics'),
-            btnResync: document.getElementById('btnResync'),
-            syncIcon: document.getElementById('syncIcon'),
             offsetPills: document.querySelectorAll('.offset-pill'),
+            btnMinus20: document.getElementById('btnMinus20'),
+            btnPlus20: document.getElementById('btnPlus20'),
+            totalOffsetText: document.getElementById('totalOffsetText'),
 
             btnPip: document.getElementById('btnPip'),
             pipBtnText: document.getElementById('pipBtnText'),
@@ -752,9 +737,7 @@
             modeEveryMin: document.getElementById('modeEveryMin'),
             modeScheduled: document.getElementById('modeScheduled'),
             scheduleBox: document.getElementById('scheduleBox'),
-            scheduleInput: document.getElementById('scheduleInput'),
-            schedulePreview: document.getElementById('schedulePreview'),
-            presetBtns: document.querySelectorAll('.preset-btn'),
+            scheduleListInput: document.getElementById('scheduleListInput'),
             btnTestBeep: document.getElementById('btnTestBeep'),
 
             btnSimulate: document.getElementById('btnSimulate'),
@@ -762,7 +745,7 @@
             toast: document.getElementById('toast')
         };
 
-        // Offscreen HiDPI Canvas 960x450 dùng để vẽ mặt đồng hồ
+        // Canvas độ phân giải cao 960x450 dùng để vẽ mặt đồng hồ 60fps
         const offscreenCanvas = document.createElement('canvas');
         offscreenCanvas.width = 960;
         offscreenCanvas.height = 450;
@@ -770,7 +753,7 @@
 
         // --- TOAST THÔNG BÁO (KHÔNG DÙNG ALERT) ---
         let toastTimer = null;
-        function showToast(message, duration = 2600) {
+        function showToast(message, duration = 2400) {
             dom.toast.textContent = message;
             dom.toast.classList.add('show');
             clearTimeout(toastTimer);
@@ -873,182 +856,16 @@
         window.addEventListener('click', unlockOnFirstInteraction, { passive: true });
 
         // =========================================================================
-        // 2. ĐỒNG BỘ GIỜ QUỐC TẾ ĐUA TỐC ĐỘ SONG SONG (KHÔNG LỖI TRÊN 4G/5G)
+        // 2. NGUỒN THỜI GIAN TRỰC TIẾP TỪ HỆ THỐNG IPHONE (NTP - Date.now())
         // =========================================================================
-        function parseIsoSafe(isoStr, appendVnTz) {
-            if (!isoStr || typeof isoStr !== 'string') return NaN;
-            let clean = isoStr.replace(/(\.\d{3})\d+/, '$1');
-            if (appendVnTz && !/[Z+-]\d{2}:?\d{2}$/.test(clean)) {
-                clean += '+07:00';
-            }
-            return Date.parse(clean);
-        }
-
-        // Polyfill an toàn cho Promise.any
-        function raceFirstSuccess(promises) {
-            if (typeof Promise.any === 'function') {
-                return Promise.any(promises);
-            }
-            return new Promise((resolve, reject) => {
-                let rejectedCount = 0;
-                const total = promises.length;
-                if (total === 0) return reject(new Error('No promises'));
-                promises.forEach((p) => {
-                    Promise.resolve(p).then(resolve, () => {
-                        rejectedCount++;
-                        if (rejectedCount === total) reject(new Error('All failed'));
-                    });
-                });
-            });
-        }
-
-        async function fetchApiTime(name, url, parser, timeoutMs = 4000) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), timeoutMs);
-            try {
-                const t0 = performance.now();
-                const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
-                const t1 = performance.now();
-                clearTimeout(timer);
-
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const data = await res.json();
-                const parsedMs = parser(data);
-                if (!parsedMs || Number.isNaN(parsedMs)) throw new Error('Invalid time');
-
-                const rtt = t1 - t0;
-                const serverNow = parsedMs + (rtt / 2);
-                const offset = serverNow - Date.now();
-                return { name, rtt, serverNow, perfAnchor: t1, offset };
-            } catch (err) {
-                clearTimeout(timer);
-                throw err;
-            }
-        }
-
-        // Nguồn dự phòng cuối cùng: đọc header 'Date' từ chính máy chủ CDN (100% không bị CORS)
-        async function fetchCdnDateFallback(timeoutMs = 4000) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), timeoutMs);
-            try {
-                const sep = window.location.href.includes('?') ? '&' : '?';
-                const url = window.location.href + sep + '_t=' + Date.now();
-                const t0 = performance.now();
-                const res = await fetch(url, { method: 'HEAD', cache: 'no-store', signal: controller.signal });
-                const t1 = performance.now();
-                clearTimeout(timer);
-
-                const dateHeader = res.headers.get('Date') || res.headers.get('date');
-                if (!dateHeader) throw new Error('No Date header');
-
-                const parsedMs = Date.parse(dateHeader);
-                if (Number.isNaN(parsedMs)) throw new Error('Invalid Date header');
-
-                // Header Date có độ phân giải giây, cộng thêm 500ms trung bình + RTT/2
-                const rtt = t1 - t0;
-                const serverNow = parsedMs + 500 + (rtt / 2);
-                const offset = serverNow - Date.now();
-                return { name: 'Máy chủ CDN', rtt, serverNow, perfAnchor: t1, offset };
-            } catch (err) {
-                clearTimeout(timer);
-                throw err;
-            }
-        }
-
-        async function syncTimeFast(isManual = false) {
-            if (state.isSyncing) return;
-            state.isSyncing = true;
-            dom.syncIcon.classList.add('spin');
-            dom.syncDot.className = 'status-dot warn';
-            dom.syncTitle.textContent = 'Đang đồng bộ giờ quốc tế...';
-
-            let result = null;
-            try {
-                // Đua tốc độ song song 3 nguồn giờ quốc tế trong tối đa 4 giây
-                result = await raceFirstSuccess([
-                    fetchApiTime(
-                        'timeapi.io',
-                        'https://timeapi.io/api/time/current/zone?timeZone=Asia/Ho_Chi_Minh',
-                        (d) => parseIsoSafe(d && d.dateTime, true),
-                        4000
-                    ),
-                    fetchApiTime(
-                        'worldtimeapi.org',
-                        'https://worldtimeapi.org/api/timezone/Asia/Ho_Chi_Minh',
-                        (d) => parseIsoSafe(d && d.datetime, false),
-                        4000
-                    ),
-                    fetchApiTime(
-                        'aisenseapi.com',
-                        'https://aisenseapi.com/services/v1/timestamp',
-                        (d) => {
-                            if (!d) return NaN;
-                            if (typeof d.timestamp === 'number') {
-                                return d.timestamp > 1e12 ? d.timestamp : d.timestamp * 1000;
-                            }
-                            if (typeof d.timestamp === 'string') {
-                                const num = Number(d.timestamp);
-                                if (!Number.isNaN(num)) return num > 1e12 ? num : num * 1000;
-                                return Date.parse(d.timestamp);
-                            }
-                            return NaN;
-                        },
-                        4000
-                    )
-                ]);
-            } catch (e) {
-                // Nếu cả 3 API quốc tế đều bận/chặn trên 4G, lập tức dùng nguồn dự phòng CDN
-                try {
-                    result = await fetchCdnDateFallback(4000);
-                } catch (err2) {
-                    result = null;
-                }
-            }
-
-            state.isSyncing = false;
-            dom.syncIcon.classList.remove('spin');
-
-            if (result) {
-                state.anchorServerMs = result.serverNow;
-                state.anchorPerfMs = result.perfAnchor;
-                state.offsetMs = Math.round(result.offset);
-                state.bestRttMs = Math.round(result.rtt);
-                state.sourceName = result.name;
-
-                const sign = state.offsetMs >= 0 ? '+' : '';
-                dom.syncDot.className = 'status-dot ok';
-                dom.syncTitle.textContent = 'Đã đồng bộ giờ chuẩn';
-                dom.syncMetrics.textContent = `${state.sourceName} • Ping: ${state.bestRttMs}ms • Lệch: ${sign}${state.offsetMs}ms`;
-
-                if (isManual) {
-                    showToast(`Đã đồng bộ qua ${state.sourceName} (${state.bestRttMs}ms)`);
-                }
-            } else {
-                state.anchorServerMs = Date.now();
-                state.anchorPerfMs = performance.now();
-                state.offsetMs = 0;
-                state.bestRttMs = null;
-                state.sourceName = 'Giờ máy';
-
-                dom.syncDot.className = 'status-dot warn';
-                dom.syncTitle.textContent = 'Đang dùng giờ trên máy';
-                dom.syncMetrics.textContent = 'Không có kết nối mạng để đồng bộ';
-
-                if (isManual) {
-                    showToast('Không có kết nối mạng, tạm dùng giờ trên máy.');
-                }
-            }
-        }
-
         function getNowMs() {
-            const perfNow = performance.now();
             if (state.isSimulating) {
-                return state.simBaseMs + (perfNow - state.simStartPerf);
+                return state.simBaseMs + (performance.now() - state.simStartPerf);
             }
-            return state.anchorServerMs + (perfNow - state.anchorPerfMs) + state.pipOffsetMs;
+            return Date.now() + state.totalOffsetMs;
         }
 
-        // Thanh đếm ngược 2 giây cuối: chạy mượt từ :59.0 -> :00.0 -> :01.0 (tổng 2000ms)
+        // Thanh đếm ngược 2 giây cuối: chạy mượt từ :59.0 -> :00.0 -> :01.0 (2000ms)
         function computeCountdown(sec, ms) {
             let active = false;
             let elapsed = 0;
@@ -1070,17 +887,17 @@
         }
 
         // =========================================================================
-        // 3. VẼ TOÀN BỘ GIAO DIỆN ĐỒNG HỒ LÊN CANVAS 960x450
+        // 3. VẼ MẶT ĐỒNG HỒ PHONG CÁCH NOTI LÊN CANVAS 960x450
         // =========================================================================
         function drawClockCanvas(hh, mm, ss, tenth, cd, isFlash) {
             const W = offscreenCanvas.width;  // 960
             const H = offscreenCanvas.height; // 450
 
-            // Nền xanh bạc hà dịu (#dcfce7), chớp cam nhạt khi đúng :00.7
+            // Nền xanh lá nhạt (#dcfce7), chớp cam nhạt khi đúng :00.7
             ctx.fillStyle = isFlash ? '#ffedd5' : '#dcfce7';
             ctx.fillRect(0, 0, W, H);
 
-            // Viền bo góc (chớp viền cam khi bíp :00.7)
+            // Viền bo góc (chớp viền cam khi chạm :00.7)
             drawRoundRect(
                 ctx,
                 10,
@@ -1093,18 +910,17 @@
                 isFlash ? 16 : 6
             );
 
-            // Hàng trên: Tiêu đề + Huy hiệu "Bíp :00.7"
+            // Hàng trên: Tiêu đề + Badge "Bíp :00.7"
             ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
             ctx.fillStyle = '#15803d';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
-            ctx.fillText('Đồng hồ săn sale • Giờ chuẩn quốc tế', 44, 56);
+            const sign = state.totalOffsetMs >= 0 ? '+' : '';
+            ctx.fillText(`Đồng hồ săn sale • Bù ${sign}${state.totalOffsetMs}ms`, 44, 56);
 
             const badgeText = !state.beepEnabled
                 ? 'Đã tắt bíp'
-                : (state.beepMode === 'scheduled'
-                    ? `Bíp ${state.scheduledTime}:00.7`
-                    : 'Bíp :00.7');
+                : (state.beepMode === 'scheduled' ? 'Hẹn :00.7' : 'Bíp :00.7');
             ctx.font = '800 23px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
             const badgeW = ctx.measureText(badgeText).width + 38;
             const badgeX = W - 44 - badgeW;
@@ -1125,10 +941,10 @@
             ctx.textAlign = 'center';
             ctx.fillText(badgeText, badgeX + badgeW / 2, badgeY + 23);
 
-            // Dãy số đồng hồ: HH:MM (#111827), SS (#16a34a), .d (#f97316 TO GẤP ~1.7x)
+            // Dãy số đồng hồ: HH:MM (#111827), SS (#16a34a), .d (#f97316 PHÓNG TO NỔI BẬT)
             const baseY = 238;
             const mainFont = '800 112px -apple-system, BlinkMacSystemFont, "SF Pro Display", monospace';
-            const tenthFont = '900 192px -apple-system, BlinkMacSystemFont, "SF Pro Display", monospace';
+            const tenthFont = '900 194px -apple-system, BlinkMacSystemFont, "SF Pro Display", monospace';
 
             const strHM = `${hh}:${mm}:`;
             const strS = `${ss}`;
@@ -1166,7 +982,7 @@
             ctx.fillStyle = isFlash ? '#dc2626' : '#f97316';
             ctx.fillText(strT, x, baseY);
 
-            // Thanh đếm ngược 2 giây cuối (59.0 -> 00.0 -> 01.0)
+            // Thanh đếm ngược 2 giây cuối (59 -> 00 -> 01)
             const barX = 92;
             const barW = W - 184;
             const barY = 330;
@@ -1211,7 +1027,7 @@
                 ctx.fillText(`${m.num} ${m.sub}`, mx, barY + 20);
             });
 
-            // Điểm đánh dấu cam tại mốc :00.7 (1.7s / 2.0s = 85% chiều dài thanh)
+            // Chấm cam đánh dấu ".7" ở đúng vị trí 85% thanh tiến trình
             const bx = barX + barW * 0.85;
             ctx.beginPath();
             ctx.arc(bx, barY, 14, 0, Math.PI * 2);
@@ -1230,7 +1046,7 @@
 
             ctx.restore();
 
-            // Dòng trạng thái phía dưới thanh đếm ngược
+            // Dòng trạng thái dưới cùng
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             if (isFlash) {
@@ -1249,7 +1065,7 @@
         }
 
         // =========================================================================
-        // 4. VÒNG LẶP CẬP NHẬT + INLINE WEB WORKER 33ms CHO CHẠY NỀN
+        // 4. VÒNG LẶP 60FPS + WEB WORKER 16MS KHI CHẠY NỀN / PiP
         // =========================================================================
         function tickFrame() {
             const perfNow = performance.now();
@@ -1270,9 +1086,10 @@
             if (seconds === 0 && ms >= 700 && ms < 980) {
                 const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${hh}:${mm}`;
                 if (state.lastBeepKey !== key) {
+                    const currentHM = `${hh}:${mm}`;
                     const matchMode =
                         state.beepMode === 'everyMinute' ||
-                        `${hh}:${mm}` === state.scheduledTime ||
+                        state.scheduleSet.has(currentHM) ||
                         state.isSimulating;
 
                     if (state.beepEnabled && matchMode) {
@@ -1302,7 +1119,7 @@
 
         function startBackgroundWorker() {
             try {
-                const workerCode = 'setInterval(function(){ postMessage(1); }, 33);';
+                const workerCode = 'setInterval(function(){ postMessage(1); }, 16);';
                 const blob = new Blob([workerCode], { type: 'application/javascript' });
                 const worker = new Worker(URL.createObjectURL(blob));
                 worker.onmessage = () => {
@@ -1315,28 +1132,25 @@
                     if (document.hidden || state.isPipActive) {
                         tickFrame();
                     }
-                }, 33);
+                }, 16);
             }
         }
 
         // =========================================================================
-        // 5. KHỞI TẠO LUỒNG VIDEO THUẦN & XỬ LÝ PiP CHUẨN SAFARI iOS 16+
+        // 5. LUỒNG VIDEO 60FPS & XỬ LÝ PiP CHUẨN SAFARI iOS 16+
         // =========================================================================
         function initVideoStream() {
             try {
                 tickFrame();
-
                 if (typeof offscreenCanvas.captureStream !== 'function') {
-                    showPipNotice('Trình duyệt hiện tại không hỗ trợ <strong>captureStream</strong>. Hãy mở bằng <strong>Safari (iOS 16+)</strong> hoặc Chrome/Edge.');
+                    showPipNotice('Trình duyệt này không hỗ trợ <strong>captureStream</strong>. Hãy mở bằng <strong>Safari (iOS 16+)</strong>.');
                     return;
                 }
-
-                // Luồng video thuần 30fps (không trộn WebAudio để Safari không chặn PiP)
-                const pureVideoStream = offscreenCanvas.captureStream(30);
+                const pureVideoStream = offscreenCanvas.captureStream(60);
                 dom.pipVideo.srcObject = pureVideoStream;
                 dom.pipVideo.play().catch(() => {});
             } catch (err) {
-                console.error('Lỗi khởi tạo luồng video đồng hồ:', err);
+                console.error('Lỗi khởi tạo luồng video:', err);
             }
         }
 
@@ -1351,18 +1165,11 @@
             syncPipButtonUI(isPip);
         });
 
-        dom.pipVideo.addEventListener('enterpictureinpicture', () => {
-            syncPipButtonUI(true);
-        });
+        dom.pipVideo.addEventListener('enterpictureinpicture', () => syncPipButtonUI(true));
+        dom.pipVideo.addEventListener('leavepictureinpicture', () => syncPipButtonUI(false));
 
-        dom.pipVideo.addEventListener('leavepictureinpicture', () => {
-            syncPipButtonUI(false);
-        });
-
-        // Gọi đồng bộ (không await) để giữ hợp lệ thao tác chạm của iOS
         dom.btnPip.addEventListener('click', () => {
             dom.pipNotice.classList.remove('show');
-
             if (dom.pipVideo.paused) {
                 dom.pipVideo.play().catch(() => {});
             }
@@ -1382,16 +1189,15 @@
                         document.exitPictureInPicture().catch(() => {});
                     } else {
                         dom.pipVideo.requestPictureInPicture().catch(() => {
-                            showPipNotice('Không thể bật PiP tự động. Hãy bấm <strong>Hiện thanh điều khiển video (dự phòng)</strong> bên dưới rồi chạm biểu tượng PiP trực tiếp trên đồng hồ.');
+                            showPipNotice('Không thể bật PiP tự động. Hãy bấm <strong>Hiện thanh điều khiển video (dự phòng)</strong> bên dưới rồi chạm biểu tượng PiP trên đồng hồ.');
                         });
                     }
                     return;
                 }
 
-                showPipNotice('Trình duyệt này chưa bật sẵn PiP tự động. Hãy bấm <strong>Hiện thanh điều khiển video (dự phòng)</strong> bên dưới để mở thủ công trên Safari.');
+                showPipNotice('Hãy bấm <strong>Hiện thanh điều khiển video (dự phòng)</strong> bên dưới để bật PiP thủ công trên Safari.');
             } catch (err) {
-                console.error('Lỗi bật PiP:', err);
-                showPipNotice('Chưa mở được PiP. Hãy bấm <strong>Hiện thanh điều khiển video (dự phòng)</strong> bên dưới rồi chạm biểu tượng PiP ở góc video đồng hồ.');
+                showPipNotice('Chưa mở được PiP. Hãy tắt Chế độ nguồn điện thấp hoặc bấm <strong>Hiện thanh điều khiển video (dự phòng)</strong>.');
             }
         });
 
@@ -1407,26 +1213,39 @@
         });
 
         // =========================================================================
-        // 6. CÁC SỰ KIỆN TƯƠNG TÁC & CHẠY THỬ 58.5s
+        // 6. TƯƠNG TÁC BÙ TRỄ, HẸN GIỜ & CHẠY THỬ 58.5s
         // =========================================================================
-        function applyPipOffsetUI() {
+        function updateOffset(newVal, silent = false) {
+            state.totalOffsetMs = Math.max(-2000, Math.min(2000, newVal));
+            const sign = state.totalOffsetMs > 0 ? '+' : '';
+            dom.totalOffsetText.textContent = `Tổng bù: ${sign}${state.totalOffsetMs}ms`;
+
             dom.offsetPills.forEach((btn) => {
                 const val = parseInt(btn.dataset.offset, 10);
-                btn.classList.toggle('active', val === state.pipOffsetMs);
+                btn.classList.toggle('active', val === state.totalOffsetMs);
             });
+
+            try {
+                localStorage.setItem(STORAGE_OFFSET_KEY, String(state.totalOffsetMs));
+            } catch (e) {}
+
+            if (!silent) {
+                showToast(`Tổng bù hiện tại: ${sign}${state.totalOffsetMs}ms`);
+            }
         }
 
         dom.offsetPills.forEach((btn) => {
             btn.addEventListener('click', () => {
-                const val = parseInt(btn.dataset.offset, 10);
-                state.pipOffsetMs = val;
-                applyPipOffsetUI();
-                try {
-                    localStorage.setItem(STORAGE_PIP_OFFSET_KEY, String(val));
-                } catch (e) {}
-                const sign = val > 0 ? '+' : '';
-                showToast(`Đã chỉnh bù trễ PiP: ${sign}${val}ms`);
+                updateOffset(parseInt(btn.dataset.offset, 10));
             });
+        });
+
+        dom.btnMinus20.addEventListener('click', () => {
+            updateOffset(state.totalOffsetMs - 20);
+        });
+
+        dom.btnPlus20.addEventListener('click', () => {
+            updateOffset(state.totalOffsetMs + 20);
         });
 
         function startSimulation() {
@@ -1448,21 +1267,10 @@
             dom.simLabel.textContent = 'Chạy thử 58.5s';
         }
 
-        function setScheduledTime(val) {
-            state.scheduledTime = val || '12:00';
-            dom.scheduleInput.value = state.scheduledTime;
-            dom.schedulePreview.textContent = `${state.scheduledTime}:00.7`;
-            dom.presetBtns.forEach((btn) => {
-                btn.classList.toggle('active', btn.dataset.time === state.scheduledTime);
-            });
-        }
-
         dom.btnSimulate.addEventListener('click', () => {
             if (state.isSimulating) stopSimulation();
             else startSimulation();
         });
-
-        dom.btnResync.addEventListener('click', () => syncTimeFast(true));
 
         dom.toggleBeep.addEventListener('change', (e) => {
             ensureAudioReady();
@@ -1484,12 +1292,12 @@
             dom.scheduleBox.classList.add('show');
         });
 
-        dom.presetBtns.forEach((btn) => {
-            btn.addEventListener('click', () => setScheduledTime(btn.dataset.time));
-        });
-
-        dom.scheduleInput.addEventListener('change', (e) => {
-            setScheduledTime(e.target.value);
+        dom.scheduleListInput.addEventListener('input', (e) => {
+            state.scheduleRaw = e.target.value;
+            state.scheduleSet = new Set(parseScheduleList(state.scheduleRaw));
+            try {
+                localStorage.setItem(STORAGE_SCHEDULE_KEY, state.scheduleRaw);
+            } catch (err) {}
         });
 
         dom.btnTestBeep.addEventListener('click', () => {
@@ -1500,9 +1308,9 @@
 
         // Khởi chạy ứng dụng
         window.addEventListener('load', () => {
-            applyPipOffsetUI();
+            dom.scheduleListInput.value = state.scheduleRaw;
+            updateOffset(state.totalOffsetMs, true);
             initVideoStream();
-            syncTimeFast(false);
             startBackgroundWorker();
             requestAnimationFrame(rafLoop);
         });
